@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlackVertex Security Lab</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            direction: rtl;
+        }
+        .container {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        .product-card {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        input {
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            margin: 5px;
+            width: 200px;
+        }
+        .secret-area {
+            border: 2px dashed #ffd700;
+            padding: 20px;
+            margin: 20px 0;
+            background: rgba(255,215,0,0.1);
+        }
+        .hidden-message {
+            color: #ffd700;
+            font-size: 12px;
+            text-align: left;
+            direction: ltr;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 معمل BlackVertex للتجارب الأمنية</h1>
+        <p>موقع تدريبي لاختبار الاختراق - جميع البيانات وهمية</p>
+        
+        <!-- 
+            🔑 سر رقم 1: مفتاح API مخفي
+            API_KEY = "sk_live_47H8J2kM9nB4vC6xR7tY3wQ5"
+            
+            🔑 سر رقم 2: مسار المشرف
+            ADMIN_PATH = "/hidden/dashboard/9f8a7g6h5j"
+            
+            🔑 سر رقم 3: كلمة مرور ثابتة (للتجربة فقط)
+            BACKUP_PASS = "BlackVertex@2024"
+        -->
+
+        <div id="current-product" class="product-card">
+            <h3 id="product-name">منتج افتراضي</h3>
+            <p id="product-price">100 دولار</p>
+        </div>
+
+        <button onclick="showProduct(1)">عرض المنتج 1</button>
+        <button onclick="showProduct(2)">عرض المنتج 2</button>
+        <button onclick="showProduct(3)">عرض المنتج 3</button>
+        <button onclick="secretAdminFunction()">؟؟؟</button>
+
+        <div style="margin: 20px 0;">
+            <input type="text" id="search-input" placeholder="ابحث عن منتج...">
+            <button onclick="searchProduct()">بحث</button>
+        </div>
+
+        <div id="search-result"></div>
+
+        <hr>
+        <div class="secret-area">
+            <h4>📝 نموذج التسجيل (للتمرين)</h4>
+            <input type="text" id="username" placeholder="اسم المستخدم">
+            <input type="password" id="password" placeholder="كلمة المرور">
+            <button onclick="validateAndRegister()">تسجيل</button>
+            <p id="register-message"></p>
+        </div>
+
+        <hr>
+        <div class="secret-area">
+            <h4>🧪 منطقة الاختبار</h4>
+            <button onclick="testAPI()">اختبار API</button>
+            <button onclick="adminPanel()">لوحة التحكم</button>
+            <div id="api-result"></div>
+        </div>
+    </div>
+
+    <script>
+        const products = {
+            1: { name: "لابتوب احترافي", price: 999 },
+            2: { name: "ماوس لاسلكي", price: 50 },
+            3: { name: "لوحة مفاتيح ميكانيكية", price: 120 }
+        };
+
+        function showProduct(id) {
+            const product = products[id];
+            if (product) {
+                document.getElementById('product-name').textContent = product.name;
+                document.getElementById('product-price').textContent = product.price + ' دولار';
+            } else {
+                alert('المنتج غير موجود - تم الكشف عن مسار: /api/product/' + id);
+            }
+        }
+
+        function searchProduct() {
+            const query = document.getElementById('search-input').value;
+            if (query.includes("'") || query.includes('"')) {
+                document.getElementById('search-result').innerHTML = 
+                    '<div style="color: #ff6b6b;">⚠️ خطأ SQL: Unclosed quotation mark - هذا قد يكون ثغرة!</div>';
+            } else {
+                document.getElementById('search-result').innerHTML = 
+                    '<div>نتائج البحث عن: ' + query + ' (وهمي)</div>';
+            }
+        }
+
+        function secretAdminFunction() {
+            const secretPath = "/hidden/dashboard/9f8a7g6h5j";
+            alert('🔐 تم اكتشاف مسار سري: ' + secretPath + '\nحاول الوصول إليه مباشرة');
+        }
+
+        function testAPI() {
+            const apiKeys = {
+                stripe: "sk_live_47H8J2kM9nB4vC6xR7tY3wQ5",
+                aws: "AKIA4X8J2KQ7N9B2V5C8",
+                firebase: "AIzaSyD4X8J2KQ7N9B2V5C8R7T3Y6W9"
+            };
+            
+            document.getElementById('api-result').innerHTML = 
+                '<div style="color: #ffd700;">🔑 المفاتيح المكتشفة:<br>' + 
+                JSON.stringify(apiKeys, null, 2) + '</div>';
+        }
+
+        function adminPanel() {
+            const adminToken = localStorage.getItem('admin_token');
+            if (adminToken === "BlackVertex@2024") {
+                document.getElementById('api-result').innerHTML = 
+                    '<div style="color: #00ff00;">✅ مرحباً بك في لوحة التحكم</div>';
+            } else {
+                document.getElementById('api-result').innerHTML = 
+                    '<div style="color: #ff6b6b;">⛔ غير مصرح - تحتاج رمز المشرف</div>';
+            }
+        }
+
+        // دالة التسجيل الجديدة
+        function validateAndRegister() {
+            let username = document.getElementById('username').value;
+            let password = document.getElementById('password').value;
+            
+            if (username.length < 3) {
+                document.getElementById('register-message').innerHTML = '⚠️ اسم المستخدم قصير جداً';
+                return;
+            }
+            
+            if (password.length < 6) {
+                document.getElementById('register-message').innerHTML = '⚠️ كلمة المرور قصيرة جداً';
+                return;
+            }
+            
+            document.getElementById('register-message').innerHTML = '✅ تم التسجيل بنجاح!';
+            console.log('محاولة تسجيل:', { username: username, password: password });
+        }
+
+        console.log('✅ BlackVertex Lab جاهز للتجارب!');
+        console.log('🔑 السر الخامس: token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"');
+    </script>
+</body>
+</html>
